@@ -29,6 +29,8 @@ function publicPageCacheRules() {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Loaded from node_modules at run time: its unzip library has an optional cloud client that the bundler cannot resolve.
+  serverExternalPackages: ["exceljs"],
   // Framework/version fingerprinting -- off by default upstream would be
   // nicer, but Next.js sends this unless explicitly disabled.
   poweredByHeader: false,

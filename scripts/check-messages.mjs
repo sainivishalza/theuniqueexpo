@@ -5,10 +5,11 @@
 //     "adminSlideshow.editButton".
 //  2. en/ru/zh message files drifting apart (a key missing in one language).
 // Run with: npm run check:messages   (exits 1 if anything is wrong)
+import { fileURLToPath } from "node:url";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (p) => readFileSync(join(root, p), "utf8");
 
 const nsSrc = read("src/lib/client-message-namespaces.ts");
@@ -31,7 +32,7 @@ function walk(dir, out = []) {
 
 const problems = [];
 for (const file of walk(join(root, "src"))) {
-  const rel = file.slice(root.length);
+  const rel = file.slice(root.length).replaceAll("\\", "/");
   const src = readFileSync(file, "utf8");
   // Client code only: server components read messages directly.
   const isClient = /^\s*(['"])use client\1/m.test(src.slice(0, 200));

@@ -1,0 +1,2 @@
+# Vendored files are compared byte for byte by check:wasm, so line endings must not be converted.
+public/vendor/** -text
